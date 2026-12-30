@@ -30,17 +30,19 @@ int main(int argc, char* argv[]) {
         : "https://openrouter.ai/api/v1";
 
     std::string api_key = api_key_env ? api_key_env : "";
-    std::string base_url = base_url_env ? base_url_env : "https://openrouter.ai/api/v1";
-
+    
     // CodeCrafters sets OPENROUTER_MODEL to anthropic/claude-haiku-4.5 when it runs your tests. Locally, you can set it to any model.
     const char* local = std::getenv("local");
     const char* local_model = std::getenv("LOCAL_MODEL");
+    const char* openrouter_model = std::getenv("OPENROUTER_MODEL");
 
     bool is_local = local && std::string(local) == "true";
 
     std::string model;
 
-    if (local_model) {
+    if (openrouter_model) {
+        model = openrouter_model;
+    } else if (local_model) {
         model = local_model;
     } else if (is_local) {
         model = "z-ai/glm-4.5-air:free";
@@ -85,7 +87,7 @@ int main(int argc, char* argv[]) {
     std::cerr << "Logs from your program will appear here!" << std::endl;
 
     // TODO: Uncomment the line below to pass the first stage
-    // std::cout << result["choices"][0]["message"]["content"].get<std::string>();
+    std::cout << result["choices"][0]["message"]["content"].get<std::string>();
 
     return 0;
 }
